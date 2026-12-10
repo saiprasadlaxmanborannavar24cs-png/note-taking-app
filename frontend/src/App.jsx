@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
-
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4001'
 function App() {
   const [notes, setNotes] = useState([])
   const [title, setTitle] = useState('')
@@ -51,7 +51,7 @@ function App() {
         setLoading(true)
 
         const response = await fetch(
-          'http://localhost:4001/api/v1/noteapp/get-note',
+         `${API_URL}/api/v1/noteapp/get-note` ,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -95,10 +95,9 @@ function App() {
 
     const isRegistering = authMode === 'register'
 
-    const url = isRegistering
-      ? 'http://localhost:4001/api/v1/auth/register'
-      : 'http://localhost:4001/api/v1/auth/login'
-
+    const url = isRegister
+  ? `${API_URL}/api/v1/auth/register`
+  : `${API_URL}/api/v1/auth/login`
     const requestBody = isRegistering
       ? { name, email, password }
       : { email, password }
@@ -183,10 +182,9 @@ function App() {
 
     const isEditing = editingId !== null
 
-    const url = isEditing
-      ? `http://localhost:4001/api/v1/noteapp/update-note/${editingId}`
-      : 'http://localhost:4001/api/v1/noteapp/create-note'
-
+   const url = editingId
+  ? `${API_URL}/api/v1/noteapp/update-note/${editingId}`
+  : `${API_URL}/api/v1/noteapp/create-note`
     try {
       const response = await fetch(url, {
         method: isEditing ? 'PUT' : 'POST',
@@ -264,7 +262,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:4001/api/v1/noteapp/delete-note/${id}`,
+        `${API_URL}/api/v1/noteapp/delete-note/${id}`,
         {
           method: 'DELETE',
           headers: {
