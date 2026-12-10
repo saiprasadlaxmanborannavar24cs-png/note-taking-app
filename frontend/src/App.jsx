@@ -95,7 +95,7 @@ function App() {
 
     const isRegistering = authMode === 'register'
 
-    const url = isRegister
+    const url = isRegistering
   ? `${API_URL}/api/v1/auth/register`
   : `${API_URL}/api/v1/auth/login`
     const requestBody = isRegistering
